@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle,  Home as HomeIcon, Factory, HardHat } from 'lucide-react';
+import { X, CheckCircle } from 'lucide-react';
 
 const productsData = [
   { 

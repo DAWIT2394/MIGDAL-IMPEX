@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Ship, Globe2, BarChart3, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Ship,  BarChart3, ShieldCheck, ArrowRight } from 'lucide-react';
 
 const Home = () => {
   const stats = [
@@ -26,13 +26,7 @@ const Home = () => {
     }
   };
 
-  const cardHover = {
-    hover: { 
-      y: -10, 
-      boxShadow: "0px 20px 30px rgba(0, 0, 0, 0.1)",
-      transition: { duration: 0.3 } 
-    }
-  };
+
 
   return (
     <div className="overflow-hidden">
@@ -149,7 +143,6 @@ const Home = () => {
                 key={i}
                 variants={fadeInUp}
                 whileHover="hover"
-                variants={cardHover}
                 className="p-10 border border-gray-100 dark:border-gray-800 rounded-3xl bg-gray-50 dark:bg-slate-800/50 transition-colors hover:bg-white dark:hover:bg-slate-800"
               >
                 <motion.div 
