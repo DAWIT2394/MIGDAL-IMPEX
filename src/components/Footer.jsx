@@ -28,16 +28,20 @@ const Footer = () => {
             A trusted leader in international commerce, connecting global markets with premium industrial and agricultural solutions.
           </p>
           <div className="flex space-x-4">
+            {/* eslint-disable-next-line react/jsx-no-target-blank */}
             <a href="https://t.me/Migdal_impex" target="_blank" rel="noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-[#0088cc] hover:text-white transition-all shadow-lg" title="Telegram">
               <FaTelegramPlane size={18} />
             </a>
+            {/* eslint-disable-next-line react/jsx-no-target-blank */}
             <a href="https://instagram.com/Migdal_impex" target="_blank" rel="noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-[#e4405f] hover:text-white transition-all shadow-lg" title="Instagram">
               <FaInstagram size={18} />
             </a>
-            <a href="#" className="p-2 bg-white/5 rounded-full hover:bg-secondary hover:text-white transition-all shadow-lg">
+            {/* eslint-disable-next-line jsx-a11y/anchor-is-valid, react/jsx-no-target-blank */}
+            <a href="https://linkedin.com/company/migdal-impex" target="_blank" rel="noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-secondary hover:text-white transition-all shadow-lg">
               <FaLinkedinIn size={18} />
             </a>
-            <a href="#" className="p-2 bg-white/5 rounded-full hover:bg-secondary hover:text-white transition-all shadow-lg">
+            {/* eslint-disable-next-line jsx-a11y/anchor-is-valid, react/jsx-no-target-blank */}
+            <a href="https://facebook.com/migdalimpex" target="_blank" rel="noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-secondary hover:text-white transition-all shadow-lg">
               <FaFacebookF size={18} />
             </a>
           </div>
@@ -59,6 +63,7 @@ const Footer = () => {
         <div>
           <h4 className="text-white font-bold mb-6 uppercase tracking-widest text-sm">Contact Us</h4>
           <div className="space-y-5 text-sm">
+            {/* eslint-disable-next-line jsx-a11y/anchor-is-valid, react/jsx-no-target-blank */}
             <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 group hover:text-secondary transition-colors">
               <MapPin size={18} className="text-secondary shrink-0" />
               <span>Bole brace, Addis Ababa, Ethiopia</span>
@@ -69,6 +74,7 @@ const Footer = () => {
             </div>
             <div className="flex items-center gap-3">
               <Send size={18} className="text-secondary shrink-0" />
+              {/* eslint-disable-next-line react/jsx-no-target-blank */}
               <a href="https://t.me/Migdal_impex" target="_blank" rel="noreferrer" className="hover:text-secondary transition-colors">@Migdal_impex (Telegram)</a>
             </div>
             <div className="flex items-center gap-3">
@@ -93,6 +99,7 @@ const Footer = () => {
               className="grayscale group-hover:grayscale-0 transition-all duration-700"
             ></iframe>
           </div>
+          {/* eslint-disable-next-line jsx-a11y/anchor-is-valid, react/jsx-no-target-blank */}
           <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center gap-2 text-xs text-secondary hover:text-white transition-colors uppercase font-bold tracking-tighter">
             View on Google Maps <ExternalLink size={12} />
           </a>
