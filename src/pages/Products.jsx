@@ -7,7 +7,7 @@ const productsData = [
     id: 1, 
     name: 'Premium Building Materials', 
     category: 'Construction', 
-    image: 'https://images.unsplash.com/photo-1623489254637-a2dd8375243d?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    image: 'https://images.unsplash.com/photo-1623489254637-a2dd8375243d?q=80&w=687&auto=format&fit=crop',
     specs: {
       items: "Steel bars, Cement, Gypsum boards",
       grade: "Industrial Grade A",
@@ -29,12 +29,11 @@ const productsData = [
       warranty: "5-10 Years"
     }
   },
-   { 
+  { 
     id: 3, 
     name: 'Hardware & Construction Tools', 
     category: 'Tools', 
-    // FIXED: Verified high-quality tools image
-    image: 'https://images.unsplash.com/photo-1546827209-a218e99fdbe9?q=80&w=1165&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    image: 'https://images.unsplash.com/photo-1546827209-a218e99fdbe9?q=80&w=1165&auto=format&fit=crop',
     specs: {
       type: "Power tools, Hand tools, Fasteners",
       durability: "Heavy-duty / Professional Use",
@@ -42,7 +41,6 @@ const productsData = [
       packaging: "Customized Retail / Bulk",
       safety: "CE Certified"
     }
-  
   },
   { 
     id: 4, 
@@ -61,7 +59,7 @@ const productsData = [
     id: 5, 
     name: 'Home Improvement Products', 
     category: 'Home', 
-    image: 'https://plus.unsplash.com/premium_photo-1661944622398-ed871fcc1fce?q=80&w=1159&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    image: 'https://plus.unsplash.com/premium_photo-1661944622398-ed871fcc1fce?q=80&w=1159&auto=format&fit=crop',
     specs: {
       items: "Flooring, Tiles, Decor, Cabinets",
       style: "Contemporary / Traditional",
@@ -96,14 +94,18 @@ const Products = () => {
     : productsData.filter(p => p.category === filter);
 
   return (
-    <div className="pt-32 pb-20 bg-white dark:bg-dark min-h-screen">
+    <div className="pt-32 pb-20 bg-black min-h-screen">
       <div className="max-w-7xl mx-auto px-4">
         <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-[#000033] dark:text-white mb-4 uppercase tracking-tighter">
-            Products We <span className="text-secondary">Import</span>
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 max-w-2xl text-lg">
-            Migdal Impex specializes in sourcing high-quality materials and equipment from global markets to meet local industrial and residential demands.
+          <motion.h1 
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="text-4xl md:text-5xl font-black text-white mb-4 uppercase tracking-tighter"
+          >
+            Products We <span className="text-[#FFD700]">Import</span>
+          </motion.h1>
+          <p className="text-zinc-400 max-w-2xl text-lg font-light tracking-wide">
+            Migdal Impex specializes in sourcing high-quality materials and equipment from global markets with golden-standard reliability.
           </p>
         </div>
         
@@ -113,10 +115,10 @@ const Products = () => {
             <button
               key={cat}
               onClick={() => setFilter(cat)}
-              className={`px-5 py-2 rounded-lg transition-all font-bold uppercase text-xs tracking-widest ${
+              className={`px-5 py-2 rounded-full transition-all font-bold uppercase text-[10px] tracking-[0.2em] border ${
                 filter === cat 
-                ? 'bg-[#000033] text-white shadow-xl' 
-                : 'bg-gray-100 dark:bg-gray-800 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700'
+                ? 'bg-[#FFD700] text-black border-[#FFD700] shadow-[0_0_15px_rgba(255,215,0,0.3)]' 
+                : 'bg-transparent text-zinc-500 border-zinc-800 hover:border-[#FFD700] hover:text-[#FFD700]'
               }`}
             >
               {cat}
@@ -133,21 +135,21 @@ const Products = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="group relative overflow-hidden rounded-2xl shadow-xl bg-gray-50 dark:bg-slate-800"
+              className="group relative overflow-hidden rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-[#FFD700]/50 transition-all duration-500"
             >
               <div className="h-72 overflow-hidden">
                 <img 
                     src={product.image} 
                     alt={product.name} 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" 
                 />
               </div>
               <div className="p-8">
-                <span className="text-secondary text-xs font-black uppercase tracking-widest">{product.category}</span>
-                <h3 className="text-[#000033] dark:text-white text-2xl font-bold mt-2 mb-4 uppercase tracking-tight">{product.name}</h3>
+                <span className="text-[#FFD700] text-xs font-black uppercase tracking-widest">{product.category}</span>
+                <h3 className="text-white text-2xl font-bold mt-2 mb-6 uppercase tracking-tight">{product.name}</h3>
                 <button 
                   onClick={() => setSelectedProduct(product)}
-                  className="w-full bg-[#000033] text-white py-3 rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-secondary transition-all"
+                  className="w-full bg-transparent border border-[#FFD700] text-[#FFD700] py-3 rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-[#FFD700] hover:text-black transition-all"
                 >
                   View Specifications
                 </button>
@@ -166,18 +168,18 @@ const Products = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedProduct(null)}
-              className="absolute inset-0 bg-black/90 backdrop-blur-md"
+              className="absolute inset-0 bg-black/95 backdrop-blur-md"
             />
             
             <motion.div 
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="relative bg-white dark:bg-slate-900 w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden"
+              className="relative bg-zinc-950 border border-zinc-800 w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden"
             >
               <button 
                 onClick={() => setSelectedProduct(null)}
-                className="absolute top-6 right-6 p-2 bg-gray-100 dark:bg-gray-800 rounded-full text-gray-500 hover:text-red-500 transition-colors z-10"
+                className="absolute top-6 right-6 p-2 bg-black border border-zinc-800 rounded-full text-zinc-500 hover:text-[#FFD700] transition-colors z-10"
               >
                 <X size={24} />
               </button>
@@ -187,27 +189,27 @@ const Products = () => {
                   <img src={selectedProduct.image} alt={selectedProduct.name} className="w-full h-full object-cover" />
                 </div>
                 <div className="p-10 flex flex-col justify-center">
-                  <span className="text-secondary font-black text-xs uppercase tracking-widest">{selectedProduct.category}</span>
-                  <h2 className="text-3xl font-bold text-[#000033] dark:text-white mt-2 mb-8 uppercase tracking-tighter">{selectedProduct.name}</h2>
+                  <span className="text-[#FFD700] font-black text-xs uppercase tracking-widest">{selectedProduct.category}</span>
+                  <h2 className="text-3xl font-bold text-white mt-2 mb-8 uppercase tracking-tighter">{selectedProduct.name}</h2>
                   
                   <div className="space-y-6">
                     {Object.entries(selectedProduct.specs).map(([key, value]) => (
-                      <div key={key} className="flex items-start gap-4 border-b border-gray-100 dark:border-gray-800 pb-3">
-                        <div className="mt-1 text-secondary"><CheckCircle size={18} /></div>
+                      <div key={key} className="flex items-start gap-4 border-b border-zinc-900 pb-3">
+                        <div className="mt-1 text-[#FFD700]"><CheckCircle size={18} /></div>
                         <div>
-                          <p className="text-[10px] text-gray-400 uppercase font-black tracking-widest">{key}</p>
-                          <p className="text-gray-700 dark:text-gray-200 font-semibold">{value}</p>
+                          <p className="text-[10px] text-zinc-500 uppercase font-black tracking-widest">{key}</p>
+                          <p className="text-zinc-200 font-semibold">{value}</p>
                         </div>
                       </div>
                     ))}
                   </div>
 
-                  <div className="mt-10 flex gap-4">
+                  <div className="mt-10">
                     <a 
                         href="https://t.me/Migdal_impex" 
                         target="_blank" 
                         rel="noreferrer"
-                        className="flex-1 bg-secondary text-white py-4 rounded-xl font-bold uppercase text-xs tracking-widest text-center hover:bg-blue-600 transition-all shadow-lg shadow-secondary/20"
+                        className="block w-full bg-[#FFD700] text-black py-4 rounded-xl font-black uppercase text-xs tracking-widest text-center hover:bg-white transition-all shadow-lg shadow-[#FFD700]/10"
                     >
                       Inquire via Telegram
                     </a>

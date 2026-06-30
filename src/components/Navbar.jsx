@@ -4,26 +4,36 @@ import { Menu, X, Moon, Sun } from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  
+  // Initialize state from localStorage or default to Dark
+  const [isDark, setIsDark] = useState(() => {
+    const savedTheme = localStorage.getItem('theme');
+    return savedTheme ? savedTheme === 'dark' : true;
+  });
 
+  // Handle Theme Toggling
+  useEffect(() => {
+    const root = window.document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      root.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  }, [isDark]);
+
+  // Handle Scroll effect
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleDarkMode = () => {
-    setIsDark(!isDark);
-    document.documentElement.classList.toggle('dark');
-  };
-
   const handleNavClick = () => {
     setIsOpen(false);
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const navLinks = [
@@ -36,24 +46,26 @@ const Navbar = () => {
 
   return (
     <nav 
-      className={`fixed w-full z-50 transition-all duration-300 ${
+      className={`fixed w-full z-50 transition-all duration-500 ${
         scrolled 
-          ? 'bg-[#000033] shadow-xl py-2' 
-          : 'bg-transparent py-4' 
-      }`}
+          ? (isDark ? 'bg-black border-b border-[#FFD700]/10 shadow-xl' : 'bg-white border-b border-gray-200 shadow-md') 
+          : 'bg-transparent' 
+      } py-4`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           
-          {/* Company Logo from Public Folder */}
+          {/* Logo Section */}
           <Link to="/" onClick={handleNavClick} className="flex items-center space-x-3 group">
             <img 
-              src="/logo.png"  // Make sure your file is named logo.png in the public folder
-              alt="Migdal Impex Logo" 
-              className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
+              src="/logo.png" 
+              alt="Logo" 
+              className="h-10 w-auto object-contain transition-transform group-hover:scale-110"
             />
-            <span className="text-xl md:text-2xl font-extrabold tracking-tighter text-white uppercase">
-              MIGDAL <span className="text-secondary">IMPEX</span>
+            <span className={`text-xl md:text-2xl font-black uppercase tracking-tighter transition-colors ${
+              scrolled && !isDark ? 'text-black' : 'text-white'
+            }`}>
+              MIGDAL <span className="text-[#FFD700]">IMPEX</span>
             </span>
           </Link>
 
@@ -64,17 +76,22 @@ const Navbar = () => {
                 key={link.name} 
                 to={link.path} 
                 onClick={handleNavClick}
-                className="font-semibold text-gray-100 hover:text-secondary transition-colors uppercase text-xs tracking-widest"
+                className={`font-bold uppercase text-[11px] tracking-[0.2em] transition-all hover:text-[#FFD700] ${
+                  scrolled && !isDark ? 'text-gray-800' : 'text-gray-100'
+                }`}
               >
                 {link.name}
               </Link>
             ))}
             
+            {/* Theme Toggle Button */}
             <button 
-              onClick={toggleDarkMode} 
-              className="p-2 rounded-full hover:bg-white/10 transition-colors text-white"
+              onClick={() => setIsDark(!isDark)} 
+              className={`p-2 rounded-full transition-colors ${
+                scrolled && !isDark ? 'hover:bg-gray-100 text-black' : 'hover:bg-white/5 text-[#FFD700]'
+              }`}
             >
-              {isDark ? <Sun size={20} /> : <Moon size={20} />}
+              {isDark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
           </div>
 
@@ -82,7 +99,7 @@ const Navbar = () => {
           <div className="md:hidden flex items-center">
             <button 
               onClick={() => setIsOpen(!isOpen)} 
-              className="text-white hover:text-secondary transition-all"
+              className={scrolled && !isDark ? 'text-black' : 'text-[#FFD700]'}
             >
               {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
@@ -90,20 +107,32 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Overlay */}
       {isOpen && (
-        <div className="md:hidden bg-[#000033] border-t border-white/10 absolute w-full shadow-2xl animate-in slide-in-from-top duration-300">
-          <div className="px-4 pt-2 pb-6 space-y-1">
+        <div className={`md:hidden absolute w-full h-screen shadow-2xl transition-colors duration-300 ${
+          isDark ? 'bg-black' : 'bg-white'
+        }`}>
+          <div className="px-6 pt-10 pb-6 space-y-6">
             {navLinks.map((link) => (
               <Link 
                 key={link.name} 
                 to={link.path} 
                 onClick={handleNavClick}
-                className="block px-3 py-4 text-gray-100 border-b border-white/5 hover:bg-secondary hover:text-white transition-colors uppercase text-xs tracking-widest font-bold"
+                className={`block text-2xl font-black uppercase tracking-tighter ${
+                  isDark ? 'text-gray-100 hover:text-[#FFD700]' : 'text-gray-900 hover:text-[#FFD700]'
+                }`}
               >
                 {link.name}
               </Link>
             ))}
+            <div className={`pt-10 border-t ${isDark ? 'border-zinc-800' : 'border-gray-200'}`}>
+               <button 
+                onClick={() => setIsDark(!isDark)} 
+                className="flex items-center gap-3 font-bold uppercase text-xs tracking-widest text-[#FFD700]"
+              >
+                {isDark ? <><Sun size={20}/> Light Mode</> : <><Moon size={20}/> Dark Mode</>}
+              </button>
+            </div>
           </div>
         </div>
       )}
